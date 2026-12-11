@@ -2,317 +2,264 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AWS Amplify – Overview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWS Amplify Guide v2</title>
+<meta name="claude:search" content="An interactive tutorial site for AWS Amplify Gen 2. It has a live backend builder, eight step-by-step guides with progress tracking, a Gen 1 vs Gen 2 comparison and a searchable troubleshooting list. Similar to a developer docs site or learning path.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#F4F6FB; --surface:#fff; --ink:#17153B; --muted:#565A78; --line:#D9DCEA;
-  --accent:#5B3DF5; --accent-soft:#E9E5FF; --signal:#FF9900; --code-bg:#17153B; --code-ink:#E8E6FF;
-  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --body:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0F0E24;--surface:#1A1840;--ink:#EEEDFF;--muted:#A9ABC9;--line:#2E2C5C;--accent:#9C86FF;--accent-soft:#2A2562;--code-bg:#0A0918}
-}
+:root{--bg:#F3F4FA;--sf:#fff;--ink:#17153B;--mu:#565A78;--ln:#D9DCEA;--ac:#5B3DF5;--soft:#E9E5FF;--sig:#FF9900;--code:#17153B;--cink:#E8E6FF;--ok:#12a150;
+--d:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--b:"Source Sans 3","Segoe UI",system-ui,sans-serif;--m:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0E24;--sf:#1A1840;--ink:#EEEDFF;--mu:#A9ABC9;--ln:#2E2C5C;--ac:#9C86FF;--soft:#2A2562;--code:#0A0918;--ok:#4ade80}}
+:root[data-theme="dark"]{--bg:#0F0E24;--sf:#1A1840;--ink:#EEEDFF;--mu:#A9ABC9;--ln:#2E2C5C;--ac:#9C86FF;--soft:#2A2562;--code:#0A0918;--ok:#4ade80}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--body)}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--signal);outline-offset:2px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
-h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:12px}
-h3{font-size:1.15rem}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--b);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--ac)}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px;border-radius:4px}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--d);line-height:1.12;margin:0}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:10px;letter-spacing:-.01em}
 p{margin:0 0 14px;max-width:68ch}
-section{padding:64px 0}
-
-/* nav */
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font:700 1.15rem var(--display);color:var(--ink);text-decoration:none}
-nav{display:flex;gap:20px;font-size:.95rem}
-nav a{color:var(--muted);text-decoration:none}
-nav a:hover{color:var(--accent)}
-
-/* hero */
-.hero{padding:72px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.02em;margin-bottom:18px}
-.hero p{font-size:1.15rem;color:var(--muted)}
+section{padding:72px 0}
+.lead{color:var(--mu)}
+button{font-family:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font:800 1.2rem var(--d);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--ac),var(--sig));display:inline-block;animation:spin 9s linear infinite}
+nav{display:flex;gap:4px;font-size:.95rem;align-items:center}
+nav a{color:var(--mu);text-decoration:none;padding:6px 11px;border-radius:99px;transition:.2s}
+nav a:hover,nav a.on{color:var(--ac);background:var(--soft)}
+#theme{border:1px solid var(--ln);background:var(--sf);border-radius:99px;width:38px;height:38px;cursor:pointer;font-size:1.05rem}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--ac),var(--sig))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero{position:relative;padding:76px 0 40px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;animation:float 14s ease-in-out infinite;pointer-events:none}
+.blob.a{width:340px;height:340px;background:var(--ac);top:-90px;right:-60px}
+.blob.b{width:260px;height:260px;background:var(--sig);bottom:-80px;left:8%;animation-delay:-6s;opacity:.22}
+@keyframes float{50%{transform:translate(-30px,34px) scale(1.12)}}
+.hero .w{position:relative}.hero .hg{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.2vw,3.8rem);letter-spacing:-.025em;margin-bottom:18px;font-weight:800}
+.hero .lead{font-size:1.15rem}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
-.btn.primary{background:var(--accent);color:#fff}
-.btn.ghost{color:var(--accent)}
-.btn:hover{filter:brightness(1.1)}
-.term{background:var(--code-bg);color:var(--code-ink);border-radius:12px;box-shadow:0 18px 40px -18px rgba(23,21,59,.55);overflow:hidden}
-.term-bar{display:flex;gap:7px;padding:12px 14px;background:rgba(255,255,255,.06)}
-.term-bar i{width:11px;height:11px;border-radius:50%;background:#4b4885}
-.term pre{margin:0;padding:18px 20px;min-height:230px;font:400 .92rem/1.7 var(--mono);white-space:pre-wrap}
-.cursor{display:inline-block;width:9px;height:1.05em;background:var(--signal);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
-.ok{color:#7be0a4}.dim{color:#8f8cc4}
-@keyframes blink{50%{opacity:0}}
-
-/* intro */
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
-.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
-.fact h3{margin-bottom:6px}
-.fact p{margin:0;color:var(--muted);font-size:.98rem}
-
-/* explorer */
-.explorer{display:grid;grid-template-columns:230px 1fr;gap:24px;margin-top:28px}
-[role=tablist]{display:flex;flex-direction:column;gap:6px}
-[role=tab]{text-align:left;font:600 1rem var(--body);color:var(--ink);background:transparent;border:1px solid transparent;border-left:4px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer}
-[role=tab]:hover{background:var(--accent-soft)}
-[role=tab][aria-selected=true]{background:var(--accent-soft);border-left-color:var(--accent);color:var(--accent)}
-[role=tab] small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
-.panel h3{margin-bottom:4px}
-.svc{color:var(--muted);font-size:.92rem;margin-bottom:12px}
-.code{position:relative;background:var(--code-bg);border-radius:8px;margin-top:14px}
-.code .file{padding:9px 14px;font:.8rem var(--mono);color:#8f8cc4;border-bottom:1px solid rgba(255,255,255,.08)}
-.code pre{margin:0;padding:14px;overflow-x:auto;color:var(--code-ink);font:.86rem/1.6 var(--mono)}
-.copy{position:absolute;top:6px;right:8px;background:rgba(255,255,255,.1);color:var(--code-ink);border:0;border-radius:5px;padding:4px 10px;font:600 .78rem var(--body);cursor:pointer}
-.copy:hover{background:rgba(255,255,255,.2)}
-
-/* table */
-.tbl{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:.98rem}
-th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--display);background:var(--accent-soft)}
-tr:last-child td{border-bottom:0}
-td:first-child{font-weight:600}
-
-/* steps */
-.steps{list-style:none;counter-reset:s;padding:0;margin:28px 0 0;display:grid;gap:16px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px}
-.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 1rem var(--display)}
-.steps h3{margin-bottom:4px}
-.steps p{margin-bottom:8px;color:var(--muted)}
-
-/* faq */
-details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ac);transition:transform .2s,box-shadow .2s}
+.btn.p{background:var(--ac);color:#fff}.btn.g{color:var(--ac)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px -10px var(--ac)}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font:800 2rem var(--d);color:var(--ac)}.stats span{font-size:.9rem;color:var(--mu)}
+.term{background:var(--code);color:var(--cink);border-radius:14px;box-shadow:0 24px 50px -22px rgba(23,21,59,.7);overflow:hidden;transform:rotate(1.2deg);transition:transform .4s}
+.term:hover{transform:rotate(0)}
+.tb{display:flex;gap:7px;padding:12px 14px;background:rgba(255,255,255,.06)}
+.tb i{width:11px;height:11px;border-radius:50%;background:#4b4885}.tb i:first-child{background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}
+.term pre{margin:0;padding:18px 20px;min-height:250px;font:.92rem/1.7 var(--m);white-space:pre-wrap}
+.cur{display:inline-block;width:9px;height:1.05em;background:var(--sig);vertical-align:text-bottom;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.okc{color:#7be0a4}.dim{color:#8f8cc4}
+.flow{display:flex;align-items:center;justify-content:center;gap:0;margin-top:56px}
+.node{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 18px;font:700 .95rem var(--d);text-align:center;animation:pulse 4s infinite}
+.node small{display:block;font:400 .78rem var(--b);color:var(--mu)}
+.node:nth-of-type(2){animation-delay:.8s}.node:nth-of-type(3){animation-delay:1.6s}.node:nth-of-type(4){animation-delay:2.4s}
+@keyframes pulse{0%,70%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 7px var(--soft);border-color:var(--ac)}}
+.link{width:54px;height:2px;background:repeating-linear-gradient(90deg,var(--ac) 0 6px,transparent 6px 12px);background-size:12px 2px;animation:dash 1s linear infinite}
+@keyframes dash{to{background-position:12px 0}}@keyframes dashv{to{background-position:0 12px}}
+.band{background:var(--sf);border-block:1px solid var(--ln)}
+.build{display:grid;grid-template-columns:300px 1fr;gap:24px;margin-top:28px}
+.pills{display:grid;gap:10px;align-content:start}
+.pill{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);border:2px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.25s}
+.pill:hover{transform:translateX(4px)}
+.pill[aria-pressed=true]{border-color:var(--ac);background:var(--soft)}
+.pill i{width:24px;height:24px;border-radius:7px;border:2px solid var(--ln);display:grid;place-items:center;font-style:normal;font-size:.8rem;color:#fff;flex:none;transition:.25s}
+.pill[aria-pressed=true] i{background:var(--ac);border-color:var(--ac);animation:pop .35s}
+.pill small{display:block;color:var(--mu);font-size:.82rem;line-height:1.3}
+@keyframes pop{50%{transform:scale(1.35)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;min-height:34px}
+.chip{background:var(--soft);color:var(--ac);border-radius:99px;padding:4px 13px;font-size:.88rem;font-weight:600;animation:pop .4s}
+.code{position:relative;background:var(--code);border-radius:10px;margin-top:14px;min-width:0}
+.code .f{padding:9px 14px;font:.8rem var(--m);color:#8f8cc4;border-bottom:1px solid rgba(255,255,255,.08)}
+.code pre{margin:0;padding:14px;overflow-x:auto;color:var(--cink);font:.86rem/1.6 var(--m)}
+.cp{position:absolute;top:6px;right:8px;background:rgba(255,255,255,.12);color:var(--cink);border:0;border-radius:6px;padding:5px 11px;font:600 .78rem var(--b);cursor:pointer}
+.cp:hover{background:rgba(255,255,255,.24)}
+.guides{display:grid;grid-template-columns:290px 1fr;gap:24px;margin-top:28px;align-items:start}
+.side{position:sticky;top:calc(76px + env(safe-area-inset-top,0px));display:grid;gap:8px}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.fb{border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:5px 14px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--mu)}
+.fb[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.gb{text-align:left;background:transparent;border:1px solid transparent;border-left:4px solid var(--ln);border-radius:8px;padding:11px 13px;cursor:pointer;transition:.2s}
+.gb:hover{background:var(--soft)}
+.gb[aria-selected=true]{background:var(--soft);border-left-color:var(--ac)}
+.gb b{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.gb small{color:var(--mu);font-size:.82rem}
+.mini{height:4px;background:var(--ln);border-radius:9px;margin-top:7px;overflow:hidden}
+.mini i{display:block;height:100%;width:0;background:var(--ok);transition:width .5s}
+.panel{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:26px;min-width:0;animation:slide .45s}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
+.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--mu);font-size:.9rem;margin:6px 0 14px}
+.lv{border-radius:99px;padding:1px 10px;font-weight:600;background:var(--soft);color:var(--ac)}
+.stp{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--ln);transition:opacity .3s}
+.stp.done{opacity:.6}
+.chk{width:36px;height:36px;border-radius:50%;border:2px solid var(--ac);background:transparent;color:var(--ac);font:700 1rem var(--d);cursor:pointer;transition:.25s}
+.chk:hover{background:var(--soft)}
+.stp.done .chk{background:var(--ok);border-color:var(--ok);color:#fff;animation:pop .4s}
+.stp h3{font-size:1.1rem;margin-bottom:3px}.stp p{color:var(--mu);margin-bottom:6px}
+.win{display:none;margin-top:14px;padding:14px 18px;border-radius:12px;background:var(--ok);color:#fff;font-weight:600;animation:pop .5s}
+.win.on{display:block}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:99px;padding:3px;background:var(--sf);margin:18px 0 6px}
+.seg button{border:0;background:transparent;border-radius:99px;padding:7px 20px;font-weight:600;cursor:pointer;transition:.25s}
+.seg button[aria-pressed=true]{background:var(--ac);color:#fff}
+.tbl{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--ln);vertical-align:top;transition:background .3s}
+th{font-family:var(--d);background:var(--soft)}tr:last-child td{border:0}td:first-child{font-weight:600}
+table[data-h="1"] :is(th,td):nth-child(2),table[data-h="2"] :is(th,td):nth-child(3){background:color-mix(in srgb,var(--sig) 20%,transparent)}
+.q{width:100%;max-width:440px;padding:12px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;margin:14px 0 18px}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+details[open]{border-color:var(--ac)}
 summary{cursor:pointer;font-weight:600}
-details p{margin:10px 0 0;color:var(--muted)}
-
-footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
-.note{font-size:.9rem;color:var(--muted);margin-top:14px}
-
-@media (max-width:820px){
-  .hero .wrap,.explorer{grid-template-columns:1fr}
-  [role=tablist]{flex-direction:row;overflow-x:auto}
-  [role=tab]{border-left:1px solid var(--line);border-bottom:4px solid var(--line);white-space:nowrap}
-  [role=tab][aria-selected=true]{border-bottom-color:var(--accent)}
-  [role=tab] small{display:none}
-  nav a:not(:last-child){display:none}
+details>div{margin-top:10px;color:var(--mu);animation:slide .35s}
+#none{display:none;color:var(--mu)}
+footer{padding:36px 0;border-top:1px solid var(--ln);color:var(--mu);font-size:.92rem}
+#top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s;z-index:9}
+#top.on{opacity:1;pointer-events:auto;transform:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){
+.hero .hg,.build,.guides{grid-template-columns:1fr}
+.side{position:static}
+.gl{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.gb{min-width:190px;border-left:1px solid var(--ln);border-bottom:4px solid var(--ln)}
+.gb[aria-selected=true]{border-bottom-color:var(--ac)}
+nav a:not(.on):not(:last-child){display:none}
+.term{transform:none}section{padding:52px 0}.flow{flex-direction:column}.link{width:2px;height:28px;background:repeating-linear-gradient(180deg,var(--ac) 0 6px,transparent 6px 12px);background-size:2px 12px;animation:dashv 1s linear infinite}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<header><div class="w"><a class="logo" href="#home"><b></b>Amplify Guide</a>
+<nav aria-label="Main navigation"><a href="#build">Builder</a><a href="#guides">Guides</a><a href="#gen">Gen 1 vs 2</a><a href="#help">Troubleshooting</a><button id="theme" type="button" aria-label="Toggle dark mode">🌓</button></nav></div><div id="bar"></div></header>
+<main id="home">
+<div class="hero"><div class="blob a"></div><div class="blob b"></div>
+<div class="w hg"><div>
+<h1>Ship a full-stack app on AWS, one guide at a time</h1>
+<p class="lead">AWS Amplify Gen 2 lets you declare auth, data, storage and functions in TypeScript, then deploys them for you. Build your backend below, then follow the guides and tick off each step.</p>
+<div class="btns"><a class="btn p" href="#guides">Start the guides</a><a class="btn g" href="#build">Try the builder</a></div>
+<div class="stats"><div><b data-n="8">0</b><span>step-by-step guides</span></div><div><b data-n="4">0</b><span>backend blocks</span></div><div><b data-n="6">0</b><span>common fixes</span></div></div>
+</div>
+<div class="term" aria-label="Animated terminal showing Amplify commands"><div class="tb"><i></i><i></i><i></i></div><pre id="term" aria-live="off"></pre></div></div>
+<div class="w"><div class="flow rv" aria-label="Architecture: your app, Amplify, AWS services"><div class="node">Your app<small>React, Next.js, Vue…</small></div><span class="link"></span><div class="node">Amplify<small>TypeScript backend</small></div><span class="link"></span><div class="node">AWS<small>Cognito, AppSync, S3, Lambda</small></div><span class="link"></span><div class="node">Users<small>Live on Hosting</small></div></div></div>
+</div>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#top">AWS Amplify</a>
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#features">Features</a>
-      <a href="#gen">Gen 1 vs Gen 2</a>
-      <a href="#get-started">Get started</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-  </div>
-</header>
+<section id="build" class="band"><div class="w rv"><h2>Backend builder</h2>
+<p class="lead">Toggle the blocks your app needs. The <code>backend.ts</code> file and the AWS services update instantly.</p>
+<div class="build"><div class="pills" id="pills"></div><div><div class="chips" id="chips" aria-live="polite"></div><div id="bout"></div></div></div></div></section>
 
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Build full-stack apps on AWS without setting up infrastructure from scratch</h1>
-        <p>AWS Amplify is a set of tools and services that helps web and mobile developers create a backend, connect it to the frontend, and put the app online with just a few commands.</p>
-        <div class="btns">
-          <a class="btn primary" href="#get-started">Quick start</a>
-          <a class="btn ghost" href="#features">Explore features</a>
-        </div>
-      </div>
-      <div class="term" aria-label="Example command that creates an Amplify project">
-        <div class="term-bar"><i></i><i></i><i></i></div>
-        <pre id="term" aria-live="off"></pre>
-      </div>
-    </div>
-  </div>
+<section id="guides"><div class="w rv"><h2>Step-by-step guides</h2>
+<p class="lead">Pick a guide, run the commands and mark each step done. Your progress is saved in this browser.</p>
+<div class="guides"><div class="side"><div class="filt" id="filt"></div><div class="gl" id="gl" role="tablist" aria-label="Guides" style="display:grid;gap:6px"></div><p class="lead" id="tot" style="font-size:.9rem;margin:6px 0 0"></p></div><div id="gp" role="tabpanel" tabindex="0"></div></div></div></section>
 
-  <section id="about">
-    <div class="wrap">
-      <h2>What is AWS Amplify?</h2>
-      <p>Amplify brings the AWS services most apps need (sign-in, database, file storage, APIs, functions) into one consistent way of declaring them. It also provides frontend libraries and a hosting service with built-in CI/CD. You describe your backend in code, and Amplify creates the matching AWS resources.</p>
-      <div class="facts">
-        <div class="fact"><h3>Backend as code</h3><p>Gen 2 uses TypeScript to declare auth, data, storage and functions right inside your repo.</p></div>
-        <div class="fact"><h3>Frontend libraries</h3><p>Supports JavaScript, React, Next.js, Vue, Angular, Flutter, Swift, Android and React Native.</p></div>
-        <div class="fact"><h3>Hosting with CI/CD</h3><p>Connect your Git repo and every push triggers an automatic build and deploy per branch.</p></div>
-        <div class="fact"><h3>Runs on AWS services</h3><p>Underneath are Cognito, AppSync, DynamoDB, S3, Lambda and more, so you keep control of your resources.</p></div>
-      </div>
-    </div>
-  </section>
+<section id="gen" class="band"><div class="w rv"><h2>Gen 1 vs Gen 2</h2><p class="lead">For new projects, the AWS documentation points toward Gen 2. Highlight a column to compare.</p>
+<div class="seg" role="group" aria-label="Highlight generation"><button type="button" data-h="0" aria-pressed="true">Both</button><button type="button" data-h="1" aria-pressed="false">Gen 1</button><button type="button" data-h="2" aria-pressed="false">Gen 2</button></div>
+<div class="tbl"><table id="tbl" data-h="0"><thead><tr><th>Aspect</th><th>Gen 1</th><th>Gen 2</th></tr></thead><tbody>
+<tr><td>Backend definition</td><td>Amplify CLI and Amplify Studio</td><td>Code-first TypeScript in the <code>amplify/</code> folder</td></tr>
+<tr><td>Infrastructure</td><td>AWS CloudFormation</td><td>AWS CDK</td></tr>
+<tr><td>Dev environments</td><td>Created through the CLI</td><td>Personal sandbox per developer (<code>npx ampx sandbox</code>)</td></tr>
+<tr><td>Deployment</td><td><code>amplify push</code></td><td>Automatic per Git branch on Amplify Hosting</td></tr>
+<tr><td>Type safety</td><td>Generated code, partial types</td><td>End-to-end TypeScript types from your schema</td></tr></tbody></table></div>
+<p class="lead" style="font-size:.9rem;margin-top:14px">Features change over time, so check the official documentation when you start a real project.</p></div></section>
 
-  <section id="features" style="background:var(--surface);border-block:1px solid var(--line)">
-    <div class="wrap">
-      <h2>Core building blocks</h2>
-      <p>Pick a block to see which AWS service Amplify uses and how to declare it in code (Gen 2 syntax).</p>
-      <div class="explorer">
-        <div role="tablist" aria-label="Amplify features" id="tabs"></div>
-        <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="gen">
-    <div class="wrap">
-      <h2>How do Gen 1 and Gen 2 differ?</h2>
-      <p>Amplify currently comes in two generations. For new projects, the AWS documentation points toward Gen 2.</p>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Aspect</th><th>Gen 1</th><th>Gen 2</th></tr></thead>
-          <tbody>
-            <tr><td>Backend definition</td><td>Amplify CLI and Amplify Studio</td><td>Code-first with TypeScript in the <code>amplify/</code> folder</td></tr>
-            <tr><td>Underlying infrastructure</td><td>AWS CloudFormation</td><td>AWS CDK</td></tr>
-            <tr><td>Dev environments</td><td>Created through the CLI</td><td>A personal sandbox per developer (<code>npx ampx sandbox</code>)</td></tr>
-            <tr><td>Deployment</td><td><code>amplify push</code></td><td>Automatic per Git branch on Amplify Hosting</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">Features change over time, so check the official documentation when you start a real project.</p>
-    </div>
-  </section>
-
-  <section id="get-started" style="background:var(--surface);border-block:1px solid var(--line)">
-    <div class="wrap">
-      <h2>Get started in 4 steps</h2>
-      <ol class="steps" id="steps"></ol>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <h2>Frequently asked questions</h2>
-      <details><summary>Is Amplify just a hosting service?</summary><p>Amplify Hosting is one part of Amplify. Besides hosting, Amplify also includes the backend tooling, client libraries and a UI component library.</p></details>
-      <details><summary>Do I need deep AWS knowledge to use it?</summary><p>Not to get started. Still, understanding how Cognito, DynamoDB, S3 and Lambda work will make debugging and cost optimization easier.</p></details>
-      <details><summary>Can I customize the underlying AWS resources?</summary><p>Yes. Gen 2 is built on CDK, so you can extend your backend with CDK constructs when you need resources beyond what Amplify provides out of the box.</p></details>
-      <details><summary>How is it priced?</summary><p>You pay based on usage of each AWS service, plus build and hosting. See the official AWS Amplify pricing page for current rates.</p></details>
-    </div>
-  </section>
+<section id="help"><div class="w rv"><h2>Troubleshooting</h2><p class="lead">Type an error message or a keyword to filter.</p>
+<input class="q" id="q" type="search" placeholder="Search, for example “unauthorized” or “outputs”" aria-label="Search troubleshooting">
+<div id="fq"></div><p id="none">No match. Try a shorter keyword.</p></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    Official documentation: <a href="https://docs.amplify.aws/" target="_blank" rel="noopener">docs.amplify.aws</a>
-  </div>
-</footer>
+<footer><div class="w">Official documentation: <a href="https://docs.amplify.aws/" target="_blank" rel="noopener">docs.amplify.aws</a></div></footer>
+<button id="top" type="button" aria-label="Back to top">↑</button>
 
 <script>
 (function(){
-  /* ---- tab data ---- */
-  var FEATURES=[
-    {id:"auth",name:"Authentication",sub:"Sign-in and sign-up",svc:"Amazon Cognito",
-     desc:"Manage users and let them sign in with email, phone number or social providers, with multi-factor authentication available.",
-     file:"amplify/auth/resource.ts",
-     code:"import { defineAuth } from '@aws-amplify/backend';\n\nexport const auth = defineAuth({\n  loginWith: {\n    email: true,\n  },\n});"},
-    {id:"data",name:"Data",sub:"API and database",svc:"AWS AppSync and Amazon DynamoDB",
-     desc:"Declare models and access rules, and Amplify creates the API and tables. The client gets matching TypeScript types.",
-     file:"amplify/data/resource.ts",
-     code:"import { a, defineData, type ClientSchema } from '@aws-amplify/backend';\n\nconst schema = a.schema({\n  Todo: a.model({\n    content: a.string(),\n    done: a.boolean(),\n  }).authorization((allow) => [allow.owner()]),\n});\n\nexport type Schema = ClientSchema<typeof schema>;\nexport const data = defineData({ schema });"},
-    {id:"storage",name:"Storage",sub:"Photos, videos, files",svc:"Amazon S3",
-     desc:"Store and share user files, with access rules based on path and on sign-in state.",
-     file:"amplify/storage/resource.ts",
-     code:"import { defineStorage } from '@aws-amplify/backend';\n\nexport const storage = defineStorage({\n  name: 'myProjectFiles',\n  access: (allow) => ({\n    'photos/*': [allow.authenticated.to(['read', 'write'])],\n  }),\n});"},
-    {id:"func",name:"Functions",sub:"Server-side logic",svc:"AWS Lambda",
-     desc:"Write functions for business logic, background jobs or webhooks, then attach them to your backend like any other resource.",
-     file:"amplify/functions/say-hello/resource.ts",
-     code:"import { defineFunction } from '@aws-amplify/backend';\n\nexport const sayHello = defineFunction({\n  name: 'say-hello',\n  entry: './handler.ts',\n});"},
-    {id:"host",name:"Hosting",sub:"Build and deploy",svc:"AWS Amplify Hosting",
-     desc:"Connect a Git repository and Amplify builds and deploys whenever you push. Supports per-branch deployments, pull request previews and custom domains.",
-     file:"amplify.yml",
-     code:"version: 1\nfrontend:\n  phases:\n    preBuild:\n      commands:\n        - npm ci\n    build:\n      commands:\n        - npm run build\n  artifacts:\n    baseDirectory: dist\n    files:\n      - '**/*'\n  cache:\n    paths:\n      - node_modules/**/*"}
-  ];
+var $=function(s){return document.querySelector(s)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function code(f,c){var b=el("div","code");if(f)b.appendChild(el("div","f",f));var p=el("pre"),k=el("code",null,c);p.appendChild(k);b.appendChild(p);
+var x=el("button","cp","Copy");x.type="button";x.onclick=function(){var d=function(){x.textContent="Copied";setTimeout(function(){x.textContent="Copy"},1500)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(d,function(){})}else{var t=el("textarea");t.value=c;document.body.appendChild(t);t.select();try{document.execCommand("copy");d()}catch(e){}t.remove()}};b.appendChild(x);return b}
 
-  var STEPS=[
-    {t:"Create the project",d:"Run this command inside your frontend app's folder to add a backend folder.",c:"npm create amplify@latest"},
-    {t:"Start the sandbox",d:"Creates a personal backend environment on AWS for testing, and updates automatically as you edit code.",c:"npx ampx sandbox"},
-    {t:"Call the backend from your frontend",d:"Configure the client, then use the generated types.",c:"import { generateClient } from 'aws-amplify/data';\nimport type { Schema } from '../amplify/data/resource';\n\nconst client = generateClient<Schema>();\nconst { data: todos } = await client.models.Todo.list();"},
-    {t:"Deploy with Amplify Hosting",d:"Push your code to Git, open the AWS Amplify console, then choose the repo and branch. From then on, every push deploys automatically.",c:"git add . && git commit -m \"first deploy\" && git push"}
-  ];
+/* theme */
+var root=document.documentElement,th=store.get("amp-theme");if(th)root.dataset.theme=th;
+$("#theme").onclick=function(){var dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;root.dataset.theme=dark?"light":"dark";store.set("amp-theme",root.dataset.theme)};
 
-  /* ---- copy ---- */
-  function codeBox(file,code){
-    var box=document.createElement("div");box.className="code";
-    if(file){var f=document.createElement("div");f.className="file";f.textContent=file;box.appendChild(f)}
-    var pre=document.createElement("pre"),c=document.createElement("code");c.textContent=code;pre.appendChild(c);box.appendChild(pre);
-    var b=document.createElement("button");b.className="copy";b.type="button";b.textContent="Copy";
-    b.addEventListener("click",function(){
-      var done=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)};
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,function(){})}
-      else{var t=document.createElement("textarea");t.value=code;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(t)}
-    });
-    box.appendChild(b);return box;
-  }
+/* scroll: progress bar, back to top, active nav, reveal */
+var bar=$("#bar"),topb=$("#top"),links=[].slice.call(document.querySelectorAll("nav a"));
+function sc(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%";topb.classList.toggle("on",scrollY>600);
+var cur="";["build","guides","gen","help"].forEach(function(id){if($("#"+id).getBoundingClientRect().top<innerHeight*.4)cur="#"+id});links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")===cur)})}
+addEventListener("scroll",sc,{passive:true});sc();topb.onclick=function(){scrollTo({top:0})};
+var io=window.IntersectionObserver&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(n){io?io.observe(n):n.classList.add("in")});
 
-  /* ---- tabs ---- */
-  var tabs=document.getElementById("tabs"),panel=document.getElementById("panel"),btns=[];
-  function select(i,focus){
-    btns.forEach(function(b,j){b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
-    var f=FEATURES[i];panel.setAttribute("aria-labelledby","tab-"+f.id);panel.innerHTML="";
-    var h=document.createElement("h3");h.textContent=f.name;
-    var s=document.createElement("div");s.className="svc";s.textContent="Service: "+f.svc;
-    var p=document.createElement("p");p.textContent=f.desc;
-    panel.append(h,s,p,codeBox(f.file,f.code));
-    if(focus)btns[i].focus();
-  }
-  FEATURES.forEach(function(f,i){
-    var b=document.createElement("button");b.type="button";b.id="tab-"+f.id;b.setAttribute("role","tab");
-    b.appendChild(document.createTextNode(f.name));
-    var sm=document.createElement("small");sm.textContent=f.sub;b.appendChild(sm);
-    b.addEventListener("click",function(){select(i)});
-    b.addEventListener("keydown",function(e){
-      var n=btns.length,k=e.key,v=null;
-      if(k==="ArrowDown"||k==="ArrowRight")v=(i+1)%n;
-      else if(k==="ArrowUp"||k==="ArrowLeft")v=(i-1+n)%n;
-      else if(k==="Home")v=0;else if(k==="End")v=n-1;
-      if(v!==null){e.preventDefault();select(v,true)}
-    });
-    tabs.appendChild(b);btns.push(b);
-  });
-  select(0);
+/* count up */
+document.querySelectorAll("[data-n]").forEach(function(n){var t=+n.dataset.n,i=0,id=setInterval(function(){n.textContent=++i;if(i>=t)clearInterval(id)},110)});
 
-  /* ---- steps ---- */
-  var ol=document.getElementById("steps");
-  STEPS.forEach(function(s){
-    var li=document.createElement("li"),d=document.createElement("div");
-    var h=document.createElement("h3");h.textContent=s.t;
-    var p=document.createElement("p");p.textContent=s.d;
-    d.append(h,p,codeBox(null,s.c));li.appendChild(d);ol.appendChild(li);
-  });
+/* terminal loop */
+var term=$("#term"),SEQ=[["npm create amplify@latest",[["okc","✔ Created the amplify/ folder"],["okc","✔ Added auth and data to backend.ts"]]],["npx ampx sandbox",[["dim","Deploying your backend to AWS…"],["okc","✔ Sandbox ready. amplify_outputs.json written"]]],["git push",[["okc","✔ Amplify Hosting is building your branch"],["okc","✔ Live at https://main.xxxx.amplifyapp.com"]]]];
+function rd(t,l){term.textContent="";term.appendChild(document.createTextNode("$ "+t));(l||[]).forEach(function(r){term.appendChild(el("br"));term.appendChild(el("span",r[0],r[1]))});term.appendChild(el("span","cur"))}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){rd(SEQ[0][0],SEQ[0][1])}else{
+(function run(s){var c=SEQ[s][0],i=0;(function ty(){rd(c.slice(0,i));if(i++<c.length)return setTimeout(ty,50);var k=0;(function nx(){rd(c,SEQ[s][1].slice(0,k));if(k++<SEQ[s][1].length)setTimeout(nx,500);else setTimeout(function(){run((s+1)%SEQ.length)},2200)})()})()})(0)}
 
-  /* ---- typing terminal on page load ---- */
-  var term=document.getElementById("term"),cmd="npm create amplify@latest";
-  var out=[["ok","✔ Created the amplify/ folder"],["ok","✔ Added auth and data to backend.ts"],["dim","Next: npx ampx sandbox"]];
-  function render(text,lines){
-    term.innerHTML="";
-    term.appendChild(document.createTextNode("$ "+text));
-    if(lines){lines.forEach(function(l){term.appendChild(document.createElement("br"));var s=document.createElement("span");s.className=l[0];s.textContent=l[1];term.appendChild(s)})}
-    var c=document.createElement("span");c.className="cursor";term.appendChild(c);
-  }
-  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){render(cmd,out)}
-  else{
-    var i=0;
-    (function type(){
-      render(cmd.slice(0,i));
-      if(i++<cmd.length){setTimeout(type,55)}
-      else{var k=0;(function next(){render(cmd,out.slice(0,k));if(k++<out.length)setTimeout(next,450)})()}
-    })();
-  }
+/* builder */
+var B=[{id:"auth",n:"Authentication",s:"Sign-in with email",svc:"Amazon Cognito",f:"./auth/resource"},{id:"data",n:"Data",s:"API and database",svc:"AppSync + DynamoDB",f:"./data/resource"},{id:"storage",n:"Storage",s:"Files and photos",svc:"Amazon S3",f:"./storage/resource"},{id:"sayHello",n:"Functions",s:"Server-side logic",svc:"AWS Lambda",f:"./functions/say-hello/resource"}],on={auth:1,data:1},pills=$("#pills");
+function bld(){var sel=B.filter(function(b){return on[b.id]}),ch=$("#chips");ch.textContent="";
+if(!sel.length)ch.appendChild(el("span","lead","Select at least one block."));sel.forEach(function(b){ch.appendChild(el("span","chip",b.svc))});
+var t=sel.map(function(b){return "import { "+b.id+" } from '"+b.f+"';"}).join("\n");
+t+=(t?"\n\n":"")+"defineBackend({ "+sel.map(function(b){return b.id}).join(", ")+" });";
+t=("import { defineBackend } from '@aws-amplify/backend';\n")+t;
+var o=$("#bout");o.textContent="";o.appendChild(code("amplify/backend.ts",t.replace("\n\n\n","\n\n")));o.appendChild(code("Terminal","npx ampx sandbox"))}
+B.forEach(function(b){var p=el("button","pill");p.type="button";p.setAttribute("aria-pressed",!!on[b.id]);var i=el("i",null,"✓"),d=el("div");d.appendChild(el("b",null,b.n));d.appendChild(el("small",null,b.s));p.append(i,d);
+p.onclick=function(){on[b.id]=on[b.id]?0:1;p.setAttribute("aria-pressed",!!on[b.id]);bld()};pills.appendChild(p)});bld();
+
+/* guides */
+var G=[
+{id:"start",n:"Quick start",l:"Beginner",t:"10 min",s:[["Create the project","Run this inside your frontend app’s folder. It adds an amplify/ folder.","npm create amplify@latest"],["Start your sandbox","Creates a personal backend on AWS that updates as you edit code.","npx ampx sandbox"],["Install the client libraries","Adds the JavaScript library and ready-made UI components.","npm add aws-amplify @aws-amplify/ui-react"],["Connect your app","Load the generated config once, at your app’s entry point.","import { Amplify } from 'aws-amplify';\nimport outputs from '../amplify_outputs.json';\n\nAmplify.configure(outputs);","src/main.tsx"]]},
+{id:"auth",n:"Add sign-in",l:"Beginner",t:"10 min",s:[["Declare auth","Email sign-in is the simplest setup.","import { defineAuth } from '@aws-amplify/backend';\n\nexport const auth = defineAuth({\n  loginWith: { email: true },\n});","amplify/auth/resource.ts"],["Wrap your app with the Authenticator","A complete sign-up and sign-in screen with no extra code.","import { Authenticator } from '@aws-amplify/ui-react';\nimport '@aws-amplify/ui-react/styles.css';\n\nexport default function App() {\n  return (\n    <Authenticator>\n      {({ signOut, user }) => (\n        <button onClick={signOut}>Sign out {user?.username}</button>\n      )}\n    </Authenticator>\n  );\n}","src/App.tsx"],["Test it","Wait for the sandbox to redeploy, open your app and create a test account.","npm run dev"]]},
+{id:"data",n:"Add a database",l:"Beginner",t:"15 min",s:[["Define a model","Each model becomes a DynamoDB table with a typed API.","import { a, defineData, type ClientSchema } from '@aws-amplify/backend';\n\nconst schema = a.schema({\n  Todo: a.model({\n    content: a.string(),\n    done: a.boolean(),\n  }).authorization((allow) => [allow.owner()]),\n});\n\nexport type Schema = ClientSchema<typeof schema>;\nexport const data = defineData({ schema });","amplify/data/resource.ts"],["Create a record","Use the generated, fully typed client.","import { generateClient } from 'aws-amplify/data';\nimport type { Schema } from '../amplify/data/resource';\n\nconst client = generateClient<Schema>();\nawait client.models.Todo.create({ content: 'Learn Amplify', done: false });"],["Show live data","Subscribe once and your list updates in real time.","client.models.Todo.observeQuery().subscribe({\n  next: ({ items }) => setTodos(items),\n});"]]},
+{id:"storage",n:"Upload files",l:"Intermediate",t:"15 min",s:[["Declare storage","Allow signed-in users to read and write under photos/.","import { defineStorage } from '@aws-amplify/backend';\n\nexport const storage = defineStorage({\n  name: 'myProjectFiles',\n  access: (allow) => ({\n    'photos/*': [allow.authenticated.to(['read', 'write'])],\n  }),\n});","amplify/storage/resource.ts"],["Register it in the backend","Add storage next to auth and data.","defineBackend({ auth, data, storage });","amplify/backend.ts"],["Upload from the browser","The path must match the access rule above.","import { uploadData } from 'aws-amplify/storage';\n\nawait uploadData({\n  path: 'photos/' + file.name,\n  data: file,\n});"]]},
+{id:"func",n:"Write a function",l:"Intermediate",t:"20 min",s:[["Declare the function","Amplify packages it as an AWS Lambda.","import { defineFunction } from '@aws-amplify/backend';\n\nexport const sayHello = defineFunction({\n  name: 'say-hello',\n  entry: './handler.ts',\n});","amplify/functions/say-hello/resource.ts"],["Write the handler","Return any value your app needs.","export const handler = async () => {\n  return 'Hello from Lambda';\n};","amplify/functions/say-hello/handler.ts"],["Expose it through your API","Add a custom query to the schema, then register the function in backend.ts.","sayHello: a.query()\n  .returns(a.string())\n  .handler(a.handler.function(sayHello))\n  .authorization((allow) => [allow.authenticated()]),","amplify/data/resource.ts"]]},
+{id:"host",n:"Deploy with Hosting",l:"Beginner",t:"10 min",s:[["Push your code","Commit the amplify/ folder and push to GitHub, GitLab, Bitbucket or CodeCommit.","git add . && git commit -m \"first deploy\" && git push"],["Connect the repo","Open the AWS Amplify console, choose Host web app, then pick your repo and branch."],["Check the build settings","Amplify detects most frameworks. Adjust amplify.yml if your output folder differs.","version: 1\nfrontend:\n  phases:\n    preBuild:\n      commands:\n        - npm ci\n    build:\n      commands:\n        - npm run build\n  artifacts:\n    baseDirectory: dist\n    files:\n      - '**/*'","amplify.yml"],["Preview every branch","Each branch and pull request can get its own URL, so you can test before merging."]]},
+{id:"env",n:"Secrets and domains",l:"Intermediate",t:"15 min",s:[["Store a secret","Secrets stay out of your Git repo. Set one for your sandbox.","npx ampx sandbox secret set MY_API_KEY"],["Read it in your backend","Reference the secret by name in your resource definitions.","import { secret } from '@aws-amplify/backend';\n\nconst key = secret('MY_API_KEY');","amplify/backend.ts"],["Set the production value","In the Amplify console, open your app, then Hosting, Secrets, and add the same name."],["Add a custom domain","In the console, choose Hosting, then Custom domains, and follow the DNS instructions."]]},
+{id:"clean",n:"Clean up and costs",l:"Beginner",t:"5 min",s:[["Delete your sandbox","Removes the resources of your personal sandbox from AWS.","npx ampx sandbox delete"],["Review what’s running","Check the AWS Billing console for services you no longer use."],["Delete unused apps","In the Amplify console, remove branches and apps you don’t need."]]}
+],done=JSON.parse(store.get("amp-v2")||"{}"),sel="start",fl="All";
+var gl=$("#gl"),gp=$("#gp");
+function cnt(g){var d=done[g.id]||[];return g.s.filter(function(_,i){return d[i]}).length}
+function save(){store.set("amp-v2",JSON.stringify(done))}
+function tot(){var a=0,b=0;G.forEach(function(g){a+=cnt(g);b+=g.s.length});$("#tot").textContent=a+" of "+b+" steps completed"}
+function list(){gl.textContent="";G.filter(function(g){return fl==="All"||g.l===fl}).forEach(function(g){var b=el("button","gb");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",g.id===sel);
+var r=el("b");r.appendChild(el("span",null,g.n));r.appendChild(el("small",null,cnt(g)+"/"+g.s.length));b.appendChild(r);b.appendChild(el("small",null,g.l+" · "+g.t));
+var m=el("div","mini"),i=el("i");i.style.width=cnt(g)/g.s.length*100+"%";m.appendChild(i);b.appendChild(m);b.onclick=function(){sel=g.id;list();show()};gl.appendChild(b)});tot()}
+function show(){var g=G.filter(function(x){return x.id===sel})[0];gp.textContent="";var p=el("div","panel");gp.appendChild(p);p.appendChild(el("h3",null,g.n));
+var m=el("div","meta");m.appendChild(el("span","lv",g.l));m.appendChild(el("span",null,g.t));p.appendChild(m);var mini=el("div","mini");var mi=el("i");mini.appendChild(mi);p.appendChild(mini);
+var w=el("div","win","🎉 Guide complete. Nice work!");
+function upd(){var c=cnt(g);mi.style.width=c/g.s.length*100+"%";w.classList.toggle("on",c===g.s.length);list()}
+g.s.forEach(function(s,i){var r=el("div","stp"),c=el("button","chk",String(i+1));c.type="button";c.setAttribute("aria-label","Mark step "+(i+1)+" as done");var d=(done[g.id]||[])[i];
+function paint(v){r.classList.toggle("done",!!v);c.textContent=v?"✓":String(i+1);c.setAttribute("aria-pressed",!!v)}paint(d);
+c.onclick=function(){done[g.id]=done[g.id]||[];done[g.id][i]=!done[g.id][i];paint(done[g.id][i]);save();upd()};
+var x=el("div");x.appendChild(el("h3",null,s[0]));x.appendChild(el("p",null,s[1]));if(s[2])x.appendChild(code(s[3]||"Terminal",s[2]));r.append(c,x);p.appendChild(r)});
+p.appendChild(w);upd()}
+var F=$("#filt");["All","Beginner","Intermediate"].forEach(function(f){var b=el("button","fb",f);b.type="button";b.setAttribute("aria-pressed",f===fl);b.onclick=function(){fl=f;[].forEach.call(F.children,function(c){c.setAttribute("aria-pressed",c===b)});list()};F.appendChild(b)});
+list();show();
+
+/* gen toggle */
+document.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){$("#tbl").dataset.h=b.dataset.h;document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)})}});
+
+/* troubleshooting */
+var Q=[["amplify_outputs.json not found","Run npx ampx sandbox once so the file is generated, and keep it next to your app’s source. On Amplify Hosting it is created during the build, so make sure your build runs the backend deploy step."],
+["Sandbox fails with credential or permission errors","Your terminal needs access to an AWS account. Sign in with an AWS CLI profile or IAM Identity Center, and confirm the user can create the resources your backend declares."],
+["Region is not bootstrapped","The first deployment in a new account and region needs a one-time CDK bootstrap. Follow the prompt or the link in the error message, then run the sandbox again."],
+["Unauthorized when calling the data API","Check the authorization rules on the model. A rule like allow.owner() needs a signed-in user, so sign in first or change the rule to match your use case."],
+["Storage upload is denied","The path in uploadData must match a path in your access rules (for example photos/*), and the user must meet the rule, such as being signed in."],
+["Hosting build fails with “Cannot find module”","Commit your lock file, run npm ci in preBuild, and compare the Node.js version in the build settings with the one on your machine."]],fq=$("#fq");
+Q.forEach(function(r){var d=el("details");d.appendChild(el("summary",null,r[0]));d.appendChild(el("div",null,r[1]));d.dataset.t=(r[0]+" "+r[1]).toLowerCase();fq.appendChild(d)});
+$("#q").oninput=function(){var v=this.value.toLowerCase().trim(),n=0;[].forEach.call(fq.children,function(d){var h=d.dataset.t.indexOf(v)<0;d.hidden=h;if(!h)n++});$("#none").style.display=n?"none":"block"};
 })();
 </script>
 </body>
